@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kits Mar Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* VOICE everyday, artesanal, cálido y sin vueltas
+   IDEA un muestrario de papeles: cada kit es una lámina con su libreta, su fibra y una etiqueta tipeada a máquina; lo agotado lleva sello
+   PICTURE cada kit dibuja su libreta con bordes barbados y fibras del color de su materia prima
+   COLOUR papel crudo de fondo, tinta verde musgo, hoja verde de apoyo, sello remolacha para agotado
+   TYPE Montserrat Bold mayúscula para títulos, Light para texto, Special Elite para etiquetas
+   LAYOUT título y filtros arriba, grilla de láminas 3 columnas en laptop, 2 a 720px, 1 en celu */
+:root{color-scheme:light dark;--bg:light-dark(#ebe4d6,#151a14);--paper:light-dark(#f6f1e7,#1f261d);--ink:light-dark(#1f2a1c,#e9e4d6);--soft:light-dark(#5d6655,#a8ad9c);--line:light-dark(#d2c8b4,#343d31);--leaf:light-dark(#4a6b2f,#9cc27a);--beet:light-dark(#A8552F,#e09a74)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:15px;letter-spacing:.01em;text-decoration:none;color:var(--ink)}
+.menu{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.menu a{color:var(--ink);text-decoration:none;font-weight:400;font-size:15px}
+.menu a:hover{text-decoration:underline}
+.menu a.fl{border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.menu a.fl.on{background:var(--ink);color:var(--bg);text-decoration:none}
+.menu a.ig{font-family:'Special Elite',monospace}
+.reel{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.reel::-webkit-scrollbar{display:none}
+.reel img,.reel video{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;user-select:none;display:block}
+.kit li b{font-weight:600}
+.ask{margin:28px 0 0;font-size:17px}
+.sec{font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+.ask a{color:var(--leaf);font-weight:600}
+.nv{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:0;background:rgba(251,248,241,.85);color:#1f2a1c;font:400 26px/1 Montserrat,sans-serif;cursor:pointer;display:grid;place-items:center;padding-bottom:3px}
+.nv:focus-visible{outline:3px solid var(--leaf)}
+.prev{left:10px}
+.next{right:10px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff}
+@media(hover:hover){.nv{opacity:0;transition:opacity .2s}.pic:hover .nv,.nv:focus-visible{opacity:1}}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;color:var(--ink)}
+.custom .cta{margin-top:22px}
+.who{position:absolute;top:14px;left:14px;pointer-events:none;font-family:'Special Elite',monospace;font-size:14px;background:#fbf8f1;color:#2a2a24;padding:4px 10px;border-radius:3px;rotate:-3deg}
+footer a{color:var(--soft)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:1240px}
+header .lead{max-width:60ch}
+h1{font-weight:800;text-transform:uppercase;font-size:clamp(34px,5.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 small{display:block;font-size:.42em;font-weight:600;letter-spacing:0;margin-top:.35em}
+.lead{margin:0;font-size:17px;max-width:42ch}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.filters button{font:600 15px Montserrat,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filters button span{font-weight:300;margin-left:6px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button:focus-visible,.cta:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.kit{background:var(--paper);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.kit .pic{aspect-ratio:4/5;background:color-mix(in srgb,var(--k) 14%,var(--paper));position:relative}
+.kit .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.kit .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kit h2{font-weight:700;text-transform:uppercase;font-size:20px;line-height:1.1;margin:0;letter-spacing:-.01em}
+.tag{font-family:'Special Elite',monospace;font-size:14px;color:var(--soft);margin:0}
+.kit ul{margin:0;padding:0;list-style:none;font-size:15px}
+.kit li{padding:3px 0;border-top:1px dashed var(--line)}
+.kit li:first-child{border-top:0}
+.state{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;font-weight:600;font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--leaf);margin-right:8px;vertical-align:1px}
+.left{font-family:'Special Elite',monospace;font-weight:400;font-size:14px;color:var(--soft);white-space:nowrap}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--leaf);color:var(--paper);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.out .state{color:var(--beet)}
+.out .dot{background:var(--beet)}
+.stamp{pointer-events:none;position:absolute;top:18%;left:50%;translate:-50% 0;rotate:-8deg;white-space:nowrap;font-family:'Special Elite',monospace;font-size:clamp(18px,2.4vw,24px);line-height:1;color:#A8552F;border:2.5px solid #A8552F;border-radius:4px;padding:7px 14px 5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(246,241,231,.92);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;font-family:'Special Elite',monospace;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin:18px 0 0}
+.custom{background:var(--leaf);color:var(--paper)}
+.custom .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.custom h3{font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+.custom p{margin:0;max-width:52ch;font-size:17px}
+.custom .cta{background:var(--paper);color:var(--ink);font-size:15px;padding:0 22px}
+.custom .kit .cta{background:var(--leaf);color:var(--paper);margin-top:0}
+footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px;color:var(--soft)}
+footer span:first-child{font-family:'Special Elite',monospace}
+@media(max-width:900px){.grid,.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){header .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.grid,.pgrid{grid-template-columns:1fr}.custom .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.kit{transition:translate .25s ease}.kit:hover{translate:0 -4px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top">MAR LAB CREATIVO</a>
+  <div class="menu">
+    <a href="#kits" data-f="todos">Kits</a>
+    <a href="#personalizados">Personalizados</a>
+    <a href="#kits" class="fl" data-f="disp">En stock</a>
+    <a href="#kits" class="fl" data-f="agot">Sin stock</a>
+    <a class="ig" href="https://www.instagram.com/mar_labcreativo/">@mar_labcreativo</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap">
+    <h1>El arte de mirar distinto<small>Catálogo de libretas artesanales</small></h1>
+    <div>
+      <p class="lead">Tapas realizadas en papel artesanal hecho a partir de descartes orgánicos y fibras vegetales.</p>
+      <p class="lead" style="margin-top:10px;font-family:'Special Elite',monospace;font-size:16px">Uno a la vez, hasta llegar a 100.</p>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0" id="kits">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <p class="ask">¿Te gustó alguno? <a href="https://www.instagram.com/mar_labcreativo/">Escribime por IG</a> y coordinamos.</p>
+  </div>
+</main>
+
+<section class="band custom" id="personalizados">
+  <div class="wrap">
+    <div>
+      <h3>Personalizados</h3>
+      <p>Elegís papel para tapas y fibras, formato e interiores. Opción: desarrollo de sello.</p>
+      <p style="margin-top:14px;font-weight:700;font-size:19px">¡Elegí regalar lo artesanal, lo único!</p>
+      <a class="cta" href="https://www.instagram.com/mar_labcreativo/">Escribime para coordinar</a>
+    </div>
+    <div class="pgrid" id="pers"></div>
+  </div>
+</section>
+
+<footer>
+  <span>hecho a mano en Villa Urquiza, Buenos Aires</span>
+  <span>Mar Lab Creativo</span>
+</footer>
+
+<script>
+{
+  /* === EDITAR ACÁ: estado "stock" o "sin"; juegos = cantidad de juegos; videos: ['kit-03-1.mp4'] === */
+  const KITS = [
+    {num:1, skip:[6], videos:['kit-01-video.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Primeras libretas', material:'fibras de formio + algodón con pétalos de flores', color:'#a9a37a', estado:'stock', juegos:1, fotos:6,
+     incluye:['2 libretas A5 · 30 hojas lisas ahuesadas']},
+    {num:2, skip:[2,5], videos:['kit-02-video-1.mp4','kit-02-video-2.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Reciclado y fibras', material:'reciclado + fibras vegetales', color:'#8e2350', estado:'sin', juegos:1, fotos:5,
+     incluye:['1 libreta A5 · 40 hojas lisas ahuesadas','1 libreta A6 · 20 hojas lisas ahuesadas']},
+    {num:3, base:'kit-03b', videos:['kit-03-video.mp4'], cosido:'Cosidas con formio', nombre:'Rúcula y berenjena', material:'descartes orgánicos de rúcula y berenjena', color:'#5f8a2e', estado:'sin', juegos:2, fotos:2,
+     incluye:['3 libretas A6 · 20 hojas lisas ahuesadas']},
+    {num:4, skip:[2], videos:['kit-04-video.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Algodón y formio', material:'algodón teñido + formio', color:'#4b5a9e', estado:'sin', juegos:1, fotos:4,
+     incluye:['1 libreta A6 · 20 hojas lisas ahuesadas','1 libreta A5 · 30 hojas lisas caña de azúcar','2 sobres 15,5 × 11 cm']},
+    {num:5, base:'kit-05b', videos:['kit-05-video-2.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Caléndula', material:'reciclado + algodón con pétalos de caléndula teñidos', color:'#c25a6e', estado:'sin', juegos:1, fotos:3,
+     incluye:['1 libreta A6 · 30 hojas lisas ahuesadas','1 libreta A5 · 10 hojas lisas ahuesadas','2 sobres 15,5 × 11 cm']},
+    {num:6, base:'kit-06b', videos:['kit-06-video-1.mp4','kit-06-video-2.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Mix de fibras', material:'reciclado + algodón con mix de fibras', color:'#9b4a5a', estado:'stock', juegos:1, fotos:3,
+     incluye:['1 libreta A5 · 30 hojas lisas caña de azúcar','2 sobres 15,5 × 11 cm']},
+    {num:7, base:'kit-07b', videos:['kit-07-video.mp4'], cosido:'A6 cosida con formio · A5 con hilo de bordar', nombre:'Jacarandá', material:'algodón + hojas de jacarandá', color:'#6f7a55', estado:'stock', juegos:1, fotos:5,
+     incluye:['1 libreta A6 · 30 hojas lisas ahuesadas','1 libreta A5 · 30 hojas lisas caña de azúcar','2 sobres 15,5 × 11 cm']},
+    {num:8, base:'kit-08b', videos:['kit-08-video-1.mp4','kit-08-video-2.mp4'], cosido:'Cosidas con formio', nombre:'Repollo y lechuga', material:'descartes orgánicos de repollo y lechuga + algodón', color:'#6b8f3a', estado:'stock', juegos:2, quedan:1, fotos:3,
+     incluye:['2 libretas A5 · 40 hojas lisas caña de azúcar','2 sobres 15,5 × 11 cm']},
+    {num:9, base:'kit-09b', videos:['kit-09-video.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Algodón y pétalos', material:'reciclado + algodón con pétalos', color:'#7b7fc4', estado:'stock', juegos:1, fotos:4,
+     incluye:['1 libreta A6 · 30 hojas lisas ahuesadas','2 sobres 15,5 × 11 cm']},
+    {num:10, videos:['kit-10-video.mp4'], cosido:'Cosidas con formio', nombre:'Banana y remolacha', material:'descartes orgánicos de banana y remolacha + algodón', color:'#8e2350', estado:'stock', juegos:2, quedan:1, fotos:5,
+     incluye:['2 libretas A5 · 40 hojas lisas caña de azúcar','3 sobres 15,5 × 11 cm']},
+    {num:11, videos:['kit-11-video.mp4'], cosido:'Cosidas con formio', nombre:'Pasto', material:'pasto + algodón', color:'#6b7f3a', estado:'sin', juegos:1, fotos:8,
+     incluye:['5 libretas A6 · 24 hojas ahuesadas impresas con puntos']},
+    {num:14, order:[1,'v1',2,3,'v2',5,6,7], videos:['kit-14-video-1.mp4','kit-14-video-2.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Pétalos y huellas', material:'papel reciclado + algodón con pétalos', color:'#6f7fae', estado:'stock', juegos:1, fotos:7,
+     incluye:['2 libretas A5 · 24 hojas caña de azúcar con puntos','2 sobres de algodón 15,5 × 11 cm aprox.']},
+    {num:15, skip:[2,3], videos:['kit-15-video-1.mp4','kit-15-video-2.mp4'], cosido:'Cosida con hilo de bordar', nombre:'Formio azul · kit chico', material:'fibra de formio teñida + algodón', color:'#3f4f9a', estado:'stock', juegos:1, fotos:6,
+     incluye:['1 libreta A6 · 30 hojas ahuesadas lisas','2 sobres 15,5 × 11 cm aprox.']},
+    {num:16, skip:[5,6], videos:['kit-16-video.mp4'], cosido:'Cosida con formio', nombre:'Espinaca y cebolla', material:'espinaca y cebolla + reciclado', color:'#7d9a6a', estado:'stock', juegos:1, fotos:6,
+     incluye:['1 libreta A6 · 30 hojas ahuesadas lisas','2 sobres 15,5 × 11 cm aprox.']},
+    {num:17, order:[1,'v1',2,'v2'], videos:['kit-17-video-1.mp4','kit-17-video-2.mp4','kit-17-video-3.mp4'], cosido:'A6 cosida con formio · A5 con hilo de bordar', nombre:'Rúcula y berenjena', material:'descartes orgánicos de rúcula y berenjena', color:'#5f8a2e', estado:'stock', juegos:2, fotos:2,
+     incluye:['1 libreta A6 · 28 hojas lisas ahuesadas','2 libretas A5 · 20 hojas lisas caña de azúcar']},
+    {num:18, order:[7,'v1',2,3,4,5,'v2',6], videos:['kit-18-video-1.mp4','kit-18-video-2.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Chala y lechuga', material:'descartes orgánicos de chala y lechuga', color:'#6b8f3a', estado:'stock', juegos:2, fotos:7,
+     incluye:['2 libretas A5 · 30 hojas lisas caña de azúcar','Separadores orgánicos']},
+    {num:19, order:[4,'v1',1,2,3], videos:['kit-19-video.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Hinojo y lechuga', material:'descartes orgánicos de hinojo y lechuga', color:'#7a9a4a', estado:'stock', juegos:2, fotos:4,
+     incluye:['2 libretas A5 · 36 hojas lisas caña de azúcar','Separadores orgánicos']},
+    {num:20, videos:['kit-20-video.mp4'], cosido:'Cosidas con hilo de bordar', nombre:'Formio azul · kit grande', material:'fibra de formio azul + algodón', color:'#3f4f9a', estado:'stock', juegos:1, fotos:4,
+     incluye:['1 libreta A6 · 24 hojas lisas ahuesadas','1 libreta A5 · 24 hojas caña de azúcar con puntos','2 sobres azules de formio y algodón']},
+    {num:21, cosido:'Cosidas con hilo de bordar', nombre:'Acuarela violeta', material:'reciclado + algodón + formio', color:'#5a4f9e', estado:'stock', juegos:1, fotos:6,
+     incluye:['2 libretas A6 · 30 hojas lisas ahuesadas','1 libreta A5 · 30 hojas lisas caña de azúcar']},
+    {num:22, videos:['kit-22-video.mp4'], cosido:'Cosidas con la planta de formio', nombre:'Formio natural', material:'algodón + fibra de formio natural', color:'#b39a6a', estado:'sin', fotos:4,
+     incluye:['A6 · 24 hojas ahuesadas lisas y rayadas','A5 · 48 hojas ahuesadas lisas y con puntos']},
+    {num:23, skip:[2], videos:['kit-23-video.mp4'], nombre:'Algodón e hinojo', material:'algodón + hinojo', color:'#8fa07a', estado:'stock', juegos:1, fotos:5,
+     incluye:['A5 · 48 hojas ahuesadas','A6 · 30 hojas ahuesadas']},
+    {num:24, skip:[2], videos:['kit-24-video.mp4'], nombre:'Hojas esqueletizadas', material:'algodón + hojas esqueletizadas', color:'#9a8f78', estado:'stock', juegos:1, fotos:6,
+     incluye:['A5 · 48 hojas lisas ahuesadas','A6 · 30 hojas rayadas','A6 · 30 hojas lisas']},
+    {num:25, skip:[2], nombre:'Cuaderno de tela y papel', material:'tapa blanda: papel artesanal por fuera, tela por dentro', color:'#c9a05a', estado:'sin', fotos:5,
+     incluye:['1 cuaderno · 100 hojas','Mix de hojas ahuesadas lisas y con puntos']},
+    {num:26, skip:[5], videos:['kit-26-video.mp4'], cosido:'Cosidas a máquina', nombre:'Formio negro y café', material:'formio negro + cáscara de café', color:'#3a3530', estado:'sin', fotos:5,
+     incluye:['A5 · 48 hojas lisas ahuesadas','A6 · 30 hojas lisas ahuesadas']},
+    {num:27, videos:['kit-27-video.mp4'], cosido:'Cosidas a máquina', nombre:'Formio negro y algodón', material:'formio negro + algodón', color:'#3a3a3a', estado:'sin', fotos:5,
+     incluye:['A5 · 48 hojas lisas ahuesadas','A6 · 30 hojas lisas ahuesadas']},
+    {num:28, order:[1,'v1',2,3,'v2',4], videos:['kit-28-video-1.mp4','kit-28-video-2.mp4'], cosido:'Cosidas con formio', nombre:'Chala de choclo', material:'chala de choclo', color:'#9aa585', estado:'stock', fotos:4,
+     incluye:['1 libreta A5 · 48 hojas lisas ahuesadas','1 libreta A5 · 48 hojas ahuesadas con puntos']},
+    {num:12, base:'bolsillo-color', videos:['kit-12-video.mp4'], skip:[2,4,6,8], nombre:'Rojas, violetas y verdes', material:'papel reciclado teñido', color:'#8a6fb0', estado:'sin', fotos:9,
+     incluye:['Libretas A7 · de bolsillo']},
+    {num:13, base:'bolsillo-hoja', videos:['kit-13-video.mp4'], skip:[8], nombre:'Ginkgo y pétalos', material:'papel reciclado teñido con hoja de ginkgo o pétalos', color:'#b9a77a', estado:'sin', fotos:10,
+     incluye:['Libretas A7 · de bolsillo']}
+  ];
+  /* Personalizados */
+  const PERS = [
+    {nombre:'Libretas Baltazar', skip:[1], videos:['baltazar-video-1.mp4','baltazar-video-2.mp4'], bajada:'Libretas hechas a mano', material:'algodón + fibra de formio natural', color:'#5b6aa8', pedido:'Pedido Nº 01', fotos:4,
+     incluye:['Personalización con sello','A6 · 24 hojas ahuesadas lisas y rayadas','A5 · 48 hojas ahuesadas lisas y con puntos','Cosidas con la planta de formio']},
+    {nombre:'Libretas de formio', base:'pedido-02', order:[1,'v1',2,3,'v2',4,5], videos:['pedido-02-video-1.mp4','pedido-02-video-2.mp4'], bajada:'Libretas hechas a mano', material:'formio blanqueado + formio azul', color:'#4a4f8f', pedido:'Pedido Nº 02', fotos:5,
+     incluye:['A6 · 20 hojas lisas ahuesadas','Cosidas con formio']}
+  ];
+  /* foto: 'fotos/kit-rucula.jpg' en cualquier kit reemplaza el dibujo por la foto */
+  const IG = 'https://www.instagram.com/mar_labcreativo/';
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const rnd = seed => { let s = seed % 2147483647 || 7; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+
+  const deckle = (x, y, w, h, r) => {
+    const pts = [], n = 18;
+    for (let i = 0; i <= n; i++) pts.push([x + w * i / n, y + (r() - .5) * 3]);
+    for (let i = 1; i <= n; i++) pts.push([x + w + (r() - .5) * 3, y + h * i / n]);
+    for (let i = n - 1; i >= 0; i--) pts.push([x + w * i / n, y + h + (r() - .5) * 3]);
+    for (let i = n - 1; i > 0; i--) pts.push([x + (r() - .5) * 3, y + h * i / n]);
+    return 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
+  };
+
+  const book = (k, i) => {
+    const r = rnd((i + 1) * 9301);
+    const back = deckle(62, 22, 120, 92, r), front = deckle(44, 34, 120, 92, r);
+    let flecks = '';
+    for (let j = 0; j < 46; j++) {
+      const x = 50 + r() * 108, y = 40 + r() * 80, l = 2 + r() * 6, a = r() * 180;
+      flecks += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${l.toFixed(1)}" height="1.4" rx=".7" fill="${k.color}" opacity="${(.35 + r() * .5).toFixed(2)}" transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+    let st = '';
+    for (let y = 44; y < 122; y += 13) st += `<line x1="52" y1="${y}" x2="52" y2="${y + 7}" stroke="${k.color}" stroke-width="2" stroke-linecap="round"/>`;
+    return `<svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <ellipse cx="112" cy="134" rx="78" ry="6" fill="#000" opacity=".08"/>
+      <path d="${back}" style="fill:color-mix(in srgb, ${k.color} 22%, #f3ecdf)" stroke="#0002" stroke-width=".6"/>
+      <path d="${front}" style="fill:color-mix(in srgb, ${k.color} 12%, #f8f3ea)" stroke="#0002" stroke-width=".6"/>
+      ${flecks}${st}
+      <rect x="96" y="96" width="56" height="16" fill="#fbf8f1" stroke="#0003" stroke-width=".5" transform="rotate(-2 124 104)"/>
+      <text x="124" y="107.5" text-anchor="middle" font-family="Special Elite, monospace" font-size="8" fill="#2a2a24" transform="rotate(-2 124 104)">${k.oso ? esc(k.para) : 'lote ' + String(i + 1).padStart(2, '0')}</text>
+      ${k.oso ? bear(k.color) : ''}
+    </svg>`;
+  };
+
+  const bear = c => `<g transform="translate(104 52)" fill="${c}"><circle cx="-11" cy="-10" r="6"/><circle cx="11" cy="-10" r="6"/><circle cx="0" cy="2" r="15"/><circle cx="-5" cy="-1" r="1.8" fill="#fbf8f1"/><circle cx="5" cy="-1" r="1.8" fill="#fbf8f1"/><ellipse cx="0" cy="7" rx="5" ry="4" fill="#fbf8f1"/><circle cx="0" cy="6" r="1.6"/></g>`;
+
+  const pad = n => String(n).padStart(2, '0');
+  const pic = (k, i, base) => {
+    if (!k.fotos && !k.videos) return book(k, i);
+    const vids = (k.videos || []).map(v => `<video data-src="fotos/${esc(v)}" muted loop playsinline preload="none"></video>`);
+    const imgs = Array.from({length: k.fotos || 0}, (_, j) => j + 1).filter(j => !(k.skip || []).includes(j)).map(j => `<img src="fotos/${base}-${j}.jpg" alt="${esc(k.nombre)}, foto ${j}" loading="lazy" draggable="false">`);
+    const img = j => `<img src="fotos/${base}-${j}.jpg" alt="${esc(k.nombre)}, foto ${j}" loading="lazy" draggable="false">`;
+    const all = k.order ? k.order.map(t => typeof t === 'number' ? img(t) : vids[+t.slice(1) - 1]) : imgs.slice(0, 1).concat(vids, imgs.slice(1)), n = all.length;
+    const nav = n > 1 ? `<button class="nv prev" aria-label="Anterior">‹</button><button class="nv next" aria-label="Siguiente">›</button><span class="dots">${all.map((_, j) => `<i${j ? '' : ' class="on"'}></i>`).join('')}</span>` : '';
+    return `<div class="reel" tabindex="0" aria-label="Carrete de fotos">${all.join('')}</div>${nav}`;
+  };
+
+  const list = k => `<ul><li><b>Material:</b> ${esc(k.material)}</li>${k.incluye.map(x => `<li>${esc(x)}</li>`).join('')}${k.cosido ? `<li>${esc(k.cosido)}</li>` : ''}${k.juegos ? `<li><b>Juegos:</b> ${esc(k.juegos)}${k.quedan ? ` · queda ${esc(k.quedan)}` : ''}</li>` : ''}</ul>`;
+
+  const persCard = (k, i) => `<article class="kit" id="pedido-${pad(i + 1)}" style="--k:${esc(k.color)}">
+      <div class="pic">${pic(k, 90 + i, k.base || 'baltazar')}<span class="who">${esc(k.pedido)}</span></div>
+      <div class="body">
+        <h2>${esc(k.nombre)}</h2>
+        <p class="tag">${esc(k.bajada)}</p>
+        ${list(k)}
+      </div>
+    </article>`;
+  document.getElementById('pers').innerHTML = PERS.map(persCard).join('');
+  wire();
+
+  const card = (k, i) => {
+    const out = k.estado === 'sin';
+    return `<article class="kit${out ? ' out' : ''}" id="kit-${pad(k.num)}" style="--k:${esc(k.color)}">
+      <div class="pic">${pic(k, i, k.base || 'kit-' + pad(k.num))}<span class="who">Kit Nº ${pad(k.num)}</span>${out ? '<span class="stamp">Sin stock</span>' : ''}</div>
+      <div class="body">
+        <h2>${esc(k.nombre)}</h2>
+        ${list(k)}
+        <div class="state"><span><span class="dot"></span>${out ? 'Sin stock' : 'En stock'}</span></div>
+      </div>
+    </article>`;
+  };
+
+
+  const grid = document.getElementById('grid');
+  const disp = KITS.filter(k => k.estado !== 'sin');
+  const agot = KITS.filter(k => k.estado === 'sin');
+
+  const show = f => {
+    const list = KITS.map((k, i) => [k, i]).filter(([k]) => f === 'todos' || (f === 'disp') === (k.estado !== 'sin'));
+    list.sort((a, b) => a[0].num - b[0].num);
+    grid.innerHTML = list.length ? list.map(([k, i]) => card(k, i)).join('') : '<p class="empty">nada por acá todavía</p>';
+    document.querySelectorAll('.menu a.fl').forEach(b => b.classList.toggle('on', b.dataset.f === f));
+    wire();
+  };
+
+  function wire() {
+    document.querySelectorAll('.pic').forEach(pc => {
+      const r = pc.querySelector('.reel');
+      if (!r || pc.dataset.w) return;
+      pc.dataset.w = 1;
+      const dots = [...pc.querySelectorAll('.dots i')];
+      const go = d => { const w = r.clientWidth; r.scrollTo({left: Math.round(r.scrollLeft / w + d) * w, behavior: 'smooth'}); };
+      pc.querySelector('.prev')?.addEventListener('click', () => go(-1));
+      pc.querySelector('.next')?.addEventListener('click', () => go(1));
+      r.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+      r.addEventListener('scroll', () => { const n = Math.round(r.scrollLeft / r.clientWidth); dots.forEach((d, j) => d.classList.toggle('on', j === n)); }, {passive: true});
+    });
+    document.querySelectorAll('video[data-src]').forEach(v => { if (!v.dataset.o) { v.dataset.o = 1; (vio = vio || mkVio()).observe(v); } });
+  }
+  var vio;
+  function mkVio() { return 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; } v.play().catch(() => {}); }
+    else if (v.src) v.pause();
+  }), {threshold: 0.4}) : {observe: v => { v.src = v.dataset.src; v.autoplay = true; }}; }
+
+  document.querySelectorAll('.menu a[data-f]').forEach(b => b.addEventListener('click', () => show(b.classList.contains('on') ? 'todos' : b.dataset.f)));
+  show('todos');
+  const jump = () => { const h = location.hash.slice(1); if (/^(kit|pedido)-\d+$/.test(h)) { const el = document.getElementById(h); if (el) setTimeout(() => el.scrollIntoView({block: 'start'}), 300); } };
+  jump();
+  window.addEventListener('hashchange', jump);
+}
+</script>
+</body>
+</html>
